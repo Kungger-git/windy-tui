@@ -1,0 +1,31 @@
+[package]
+name = "windy-tui"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A minimal, beautiful terminal weather app inspired by windy.com"
+license = "MIT"
+repository = "https://github.com/Kungger-git/windy-tui"
+keywords = ["weather", "tui", "terminal", "forecast", "windy"]
+categories = ["command-line-utilities", "visualization"]
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive"] }
+directories = "5"
+hickory-resolver = { version = "0.25", features = ["tokio", "system-config"] }
+ratatui = "0.29"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+toml = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
